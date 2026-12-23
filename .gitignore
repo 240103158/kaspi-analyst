@@ -1,0 +1,15 @@
+.env
+.venv/
+results/
+__pycache__/
+bot_data/
+*.db
+.idea/
+.venv*/
+.DS_Store
+.env.*
+.claude/
+
+# В репозиторий идёт только README.md, остальные .md — личные заметки
+*.md
+!/README.md

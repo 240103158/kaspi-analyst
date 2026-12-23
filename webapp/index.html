@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <title>My spending</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app">
+    <div id="state" class="state" data-i18n="loading">Loading…</div>
+
+    <div id="dash" hidden>
+      <nav class="months" id="months" aria-label="Month"></nav>
+
+      <section class="hero">
+        <div class="hero-label" id="heroLabel">Spent</div>
+        <div class="hero-value" id="heroValue">—</div>
+        <div class="hero-sub" id="heroSub"></div>
+      </section>
+
+      <section class="card">
+        <h2 data-i18n="byCategory">By category</h2>
+        <div id="cats" class="hbars"></div>
+      </section>
+
+      <section class="card">
+        <h2 data-i18n="byMonth">By month</h2>
+        <div id="monthBars" class="vbars"></div>
+      </section>
+
+      <section class="card" id="tagsCard" hidden>
+        <h2 data-i18n="myTags">My tags</h2>
+        <div id="tags" class="list"></div>
+      </section>
+
+      <section class="card">
+        <div class="ops-head">
+          <h2 data-i18n="operations">Transactions</h2>
+          <span class="hint" id="opsCount"></span>
+        </div>
+        <div class="filter" id="filter" hidden>
+          <span id="filterText"></span>
+          <button type="button" id="filterClear" aria-label="Clear filter" data-i18n-label="clearFilter">✕</button>
+        </div>
+        <input type="search" id="search" placeholder="Search: shop, person, amount" data-i18n-placeholder="search" autocomplete="off">
+        <div id="ops" class="ops"></div>
+        <button type="button" id="more" class="more" hidden>Show more</button>
+      </section>
+
+      <p class="foot hint" id="foot"></p>
+    </div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

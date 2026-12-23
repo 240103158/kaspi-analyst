@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Kaspi Analyst — interactive launch film</title>
+<script src="assets/texts.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1280px;height:720px;overflow:hidden;background:#f6f5f0}
+body{font-family:-apple-system,"SF Pro Text","Helvetica Neue",Arial,sans-serif;color:#1f1e1c;-webkit-font-smoothing:antialiased}
+#stage{position:relative;width:1280px;height:720px;overflow:hidden;background:#f6f5f0}
+.scene{position:absolute;inset:0;opacity:0;visibility:hidden}
+.world{position:absolute;inset:0;transform-origin:640px 360px}
+.serif{font-family:ui-serif,"New York","Iowan Old Style",Georgia,serif;font-weight:400;letter-spacing:-.6px}
+.serif i{font-style:italic}
+.h1{font-size:66px;line-height:1.08}.h2{font-size:48px;line-height:1.1}
+.sub{font-size:19px;color:#6b675e;line-height:1.45}
+.abs{position:absolute}
+.card{position:absolute;background:#fff;border:1px solid #e8e6df;border-radius:20px;box-shadow:0 24px 60px rgba(40,32,10,.08),0 2px 6px rgba(40,32,10,.04)}
+.cap{font-size:12.5px;letter-spacing:1.4px;text-transform:uppercase;color:#9a958a;font-weight:600}
+.pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid #e3e0d7;border-radius:999px;padding:8px 15px;font-size:15.5px;white-space:nowrap}
+.pill.dark{background:#1f1e1c;color:#f6f5f0;border-color:#1f1e1c}
+.tok{background:#e8e3fb;color:#4b3fa0;border-radius:8px;padding:1px 9px;font-weight:600}
+.hl{background:linear-gradient(transparent 60%,#f5d98b 60%)}
+/* headline column */
+.col{position:absolute;left:72px;width:480px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.tools .pill{font-size:14px;padding:6px 12px;font-family:"SF Mono",Menlo,monospace;transition:none}
+/* telegram window */
+.tg{position:absolute;left:600px;top:26px;width:612px;height:668px;border-radius:22px;overflow:hidden;background:#fff;border:1px solid #e3e0d7;box-shadow:0 30px 70px rgba(40,32,10,.12);display:flex;flex-direction:column}
+.tgh{height:58px;flex:none;display:flex;align-items:center;gap:12px;padding:0 18px;border-bottom:1px solid #eceae4;background:#fff}
+.av{width:36px;height:36px;border-radius:50%;background:#1f1e1c;color:#f6f5f0;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px}
+.tgh b{font-size:15.5px;display:block}.tgh small{font-size:12px;color:#8b93a0}
+.tgb{position:relative;flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:7px;padding:14px 14px 10px;background:#e8ede5;overflow:hidden;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 34px)}
+.mw{display:flex;flex-direction:column;gap:4px;max-width:84%;flex:none}
+.mw.in{align-self:flex-start}.mw.out{align-self:flex-end}
+.msg{padding:8px 12px 9px;border-radius:15px;font-size:14.6px;line-height:1.38;white-space:pre-wrap;word-wrap:break-word}
+.in .msg{background:#fff;border-bottom-left-radius:5px;box-shadow:0 1px 1px rgba(0,0,0,.06)}
+.out .msg{background:#dff8c8;border-bottom-right-radius:5px;box-shadow:0 1px 1px rgba(0,0,0,.06)}
+.msg i{color:#6d7883;font-size:13px}.msg b{font-weight:650}
+.msg pre{font-family:"SF Mono",Menlo,monospace;font-size:12.4px;background:#f2f4f2;border-radius:8px;padding:6px 9px;margin:5px 0;white-space:pre}
+.dots{display:flex;gap:5px;padding:12px 14px}.dots span{width:7px;height:7px;border-radius:50%;background:#a0aab0}
+.ikb{display:grid;gap:4px}
+.ikr{display:grid;gap:4px}
+.ib{background:rgba(66,84,74,.30);color:#fff;border-radius:10px;padding:8px 8px;font-size:13.6px;text-align:center;font-weight:550;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib.p{background:rgba(30,42,36,.62)}
+.inbar{height:54px;flex:none;display:flex;align-items:center;gap:10px;padding:0 12px;background:#fff;border-top:1px solid #eceae4}
+.mbtn{background:#3390ec;color:#fff;border-radius:16px;padding:7px 13px;font-size:14px;font-weight:600;white-space:nowrap}
+.mbtn.p{background:#1c6dc0}
+.itx{flex:1;font-size:15px;white-space:nowrap;overflow:hidden}.itx.ph{color:#9aa3ab}
+.ico{font-size:20px;color:#8b93a0;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+.ico.p{background:#3390ec;color:#fff}
+.kb{flex:none;display:flex;flex-direction:column;gap:6px;padding:8px;background:#eef0ed}
+.kr{display:grid;gap:6px}
+.kbb{background:#fff;border-radius:9px;padding:10px 6px;font-size:13.8px;text-align:center;box-shadow:0 1px 0 rgba(0,0,0,.13);white-space:nowrap}
+.kbb.p{background:#d6e1d2}
+.photo{padding:4px;border-radius:15px}
+.photo img{display:block;width:290px;border-radius:11px}
+.photo .msg{box-shadow:none;padding:6px 8px 4px}
+.doc{display:flex;gap:11px;align-items:center}
+.doc .fi{width:42px;height:42px;border-radius:50%;background:#3390ec;color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+.doc small{display:block;color:#7c8590;font-size:12.5px}
+.voice{display:flex;gap:10px;align-items:center}
+.voice .pl{width:34px;height:34px;border-radius:50%;background:#5aa45a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px}
+.wave{display:flex;gap:2px;align-items:center;height:26px}.wave i{display:block;width:3px;border-radius:2px;background:#5aa45a}
+/* mini app sheet */
+.sheet{position:absolute;left:0;right:0;bottom:0;height:610px;background:#f2f1ec;border-radius:16px 16px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.15);padding:0 16px;z-index:5}
+.shh{height:50px;display:flex;align-items:center;justify-content:space-between;font-weight:650;font-size:15px}
+.mchip{display:inline-block;border-radius:14px;padding:6px 13px;font-size:13px;background:#fff;margin-right:5px}.mchip.on{background:#257de0;color:#fff;font-weight:600}
+.dc{background:#fff;border-radius:14px;padding:12px 15px;margin-top:10px}
+.bar{display:grid;grid-template-columns:1fr auto;font-size:13.6px;padding:4px 0;gap:3px 8px}
+.bar .t{grid-column:1/-1;height:7px;border-radius:4px;background:#eceef2;overflow:hidden}.bar .f{display:block;height:100%;background:#257de0;border-radius:0 4px 4px 0}
+/* cursors */
+.cur{position:absolute;left:0;top:0;pointer-events:none;z-index:50;opacity:0}
+.cur svg{display:block;filter:drop-shadow(0 2px 3px rgba(0,0,0,.2))}
+.cur span{position:absolute;left:16px;top:19px;color:#fff;font-size:13.5px;font-weight:600;padding:3px 10px;border-radius:8px;white-space:nowrap}
+.ring{position:absolute;left:-14px;top:-14px;width:30px;height:30px;border-radius:50%;border:2.5px solid #1f1e1c;opacity:0}
+.mark{width:84px;height:84px;border-radius:50%;background:#1f1e1c;color:#f6f5f0;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:600}
+</style></head>
+<body><div id="stage"></div>
+<script>
+"use strict";
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const EO=x=>1-Math.pow(1-x,3);
+const EIO=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+const P=(t,a,b)=>clamp((t-a)/(b-a));
+const $=h=>{const d=document.createElement('div');d.innerHTML=h.trim();return d.firstElementChild};
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const stage=document.getElementById('stage');
+const scenes=[];
+function scene(dur){const el=$('<div class="scene"><div class="world"></div></div>');stage.appendChild(el);
+  const s={el,w:el.firstElementChild,dur,fns:[],start:0};scenes.push(s);return s}
+const add=(s,h,parent)=>{const e=$(h);(parent||s.w).appendChild(e);return e};
+function up(s,el,t0,o={}){const d=o.d??.6,dy=o.dy??16;el.style.opacity=0;
+  s.fns.push(t=>{let p=t0<=0?1:EO(P(t,t0,t0+d));if(o.until!==undefined)p=Math.min(p,1-EO(P(t,o.until,o.until+.3)));
+    el.style.opacity=p;el.style.transform=p>=1?'':`translateY(${(1-p)*dy}px)`;
+    if(o.flow)el.style.display=(t>=t0&&!(o.until!==undefined&&t>=o.until+.3))?'':'none'});return el}
+function words(s,el,t0,step=.09){[...el.querySelectorAll('w')].forEach((n,i)=>{n.style.display='inline-block';up(s,n,t0+i*step,{d:.6,dy:14})});return el}
+const W=txt=>txt.split(' ').map(x=>x.startsWith('_')?`<w><i>${x.slice(1)}</i></w>`:`<w>${x}</w>`).join(' ');
+function head(s,top,html,sub,t0=.2,subAt=1.6){const c=add(s,`<div class="col" style="top:${top}px"><div class="serif h2">${html}</div>${sub?`<div class="sub" style="margin-top:16px">${sub}</div>`:''}</div>`);
+  words(s,c.firstElementChild,t0,.08);if(sub)up(s,c.children[1],subAt);return c}
+/* position of an element in world coordinates (unaffected by camera transform) */
+function center(el){if(!el.offsetParent)return el._last||[640,360];let x=el.offsetWidth/2,y=el.offsetHeight/2,n=el;while(n&&!n.classList.contains('world')){x+=n.offsetLeft;y+=n.offsetTop;n=n.offsetParent}return(el._last=[x,y])}
+const at=(p)=>Array.isArray(p)?p:center(p);
+function cam(s,keys){s.fns.push(t=>{let k=keys[0],o=at(k[2]),sc=k[1],ox=o[0],oy=o[1];
+  for(let i=0;i<keys.length-1;i++){const a=keys[i],b=keys[i+1];if(t>=a[0]){const p=EIO(P(t,a[0],b[0]));const oa=at(a[2]),ob=at(b[2]);sc=a[1]+(b[1]-a[1])*p;ox=oa[0]+(ob[0]-oa[0])*p;oy=oa[1]+(ob[1]-oa[1])*p}}
+  s.w.style.transformOrigin=`${ox}px ${oy}px`;s.w.style.transform=`scale(${sc})`})}
+/* cursor: keys [[t, [x,y] | element, click?]] */
+function cursor(s,label,color,keys,o={}){
+  const c=add(s,`<div class="cur"><div class="ring"></div><svg width="22" height="25" viewBox="0 0 22 25"><path d="M2.5 2 L2.5 19.5 L7.4 15 L10.9 22.6 L14 21.2 L10.6 13.8 L17.2 13.8 Z" fill="#1f1e1c" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg><span style="background:${color}">${label}</span></div>`);
+  const ring=c.querySelector('.ring');
+  s.fns.push(t=>{let [x,y]=at(keys[0][1]);
+    for(let i=0;i<keys.length-1;i++){const a=keys[i],b=keys[i+1];if(t>=a[0]){const p=EIO(P(t,a[0],b[0]));const pa=at(a[1]),pb=at(b[1]);x=pa[0]+(pb[0]-pa[0])*p;y=pa[1]+(pb[1]-pa[1])*p}}
+    c.style.opacity=Math.min(P(t,keys[0][0]-.4,keys[0][0]),o.hideAt!==undefined?1-P(t,o.hideAt,o.hideAt+.4):1);
+    let press=1,rp=0;keys.forEach(k=>{if(k[2]){const q=t-k[0];if(q>=0&&q<.5){press=1-.14*Math.sin(Math.PI*clamp(q/.25));rp=q/.5}}});
+    c.style.transform=`translate(${x-3}px,${y-3}px) scale(${press})`;ring.style.opacity=rp?(1-rp):0;ring.style.transform=`scale(${.6+rp*1.6})`});
+  return c}
+function press(s,el,t0,dur=.35){s.fns.push(t=>el.classList.toggle('p',t>=t0&&t<t0+dur))}
+const LAV='#8f82dd',PEACH='#e08f73',SKY='#6f94d2';
+const how=s=>`\n<i>${s}</i>`;
+
+/* ---------- Telegram window ---------- */
+function tg(s){
+  const B=T.buttons,rows=[['forecast','chart'],['spending','subscriptions'],['tags','export','help']];
+  const root=add(s,`<div class="tg"><div class="tgh"><div class="av">₸</div><div><b>Kaspi Analyst</b><small>bot</small></div></div><div class="tgb"></div>
+    <div class="inbar"><span class="mbtn">${B.app}</span><span class="ico">📎</span><span class="itx ph">Сообщение</span><span class="ico mic">🎙</span></div>
+    <div class="kb">${rows.map(r=>`<div class="kr" style="grid-template-columns:repeat(${r.length},1fr)">${r.map(a=>`<div class="kbb" data-a="${a}">${B[a]}</div>`).join('')}</div>`).join('')}</div></div>`);
+  const body=root.querySelector('.tgb'),itx=root.querySelector('.itx');
+  const kb={};root.querySelectorAll('.kbb').forEach(b=>kb[b.dataset.a]=b);
+  s.fns.unshift(t=>{itx.textContent='Сообщение';itx.classList.add('ph')});
+  const api={root,body,kb,mbtn:root.querySelector('.mbtn'),mic:root.querySelector('.mic'),itx,
+    inn(html,t0,o={}){const w=add(s,`<div class="mw in"><div class="msg">${html}</div></div>`,body);
+      if(o.dots!==undefined){const d=add(s,`<div class="mw in"><div class="msg dots"><span></span><span></span><span></span></div></div>`,body);body.insertBefore(d,w);up(s,d,o.dots,{flow:true,until:t0-.3,d:.25})}
+      if(o.ikb){const k=add(s,`<div class="ikb">${o.ikb.map(r=>`<div class="ikr" style="grid-template-columns:repeat(${r.length},1fr)">${r.map(x=>`<div class="ib">${x}</div>`).join('')}</div>`).join('')}</div>`,w);w.ikb=[...k.querySelectorAll('.ib')]}
+      up(s,w,t0,{flow:true,until:o.until,dy:12});return w},
+    out(html,t0){const w=add(s,`<div class="mw out"><div class="msg">${html}</div></div>`,body);up(s,w,t0,{flow:true,dy:12});return w},
+    type(text,t0,t1){s.fns.push(t=>{if(t>=t0&&t<t1){itx.textContent=text.slice(0,Math.ceil(P(t,t0,t1-.15)*text.length));itx.classList.remove('ph')}})},
+  };
+  return api}
+
+/* ================= 1 · title (5.5s) ================= */
+{const s=scene(5.5);
+ const h=add(s,`<div class="abs serif h1" style="left:0;right:0;top:290px;text-align:center">${W('Ask your bank statement _anything')}</div>`);words(s,h,.3);
+ const sb=add(s,`<div class="abs sub" style="left:0;right:0;top:392px;text-align:center">Kaspi Analyst — a Telegram bot with an agent for your Kaspi Gold statement</div>`);up(s,sb,2.0);
+ cursor(s,'қазақша',PEACH,[[1.0,[1120,140]],[3.0,[930,240]],[5.5,[910,255]]]);
+ cursor(s,'русский',LAV,[[1.3,[120,560]],[3.2,[300,450]],[5.5,[315,442]]]);
+ cursor(s,'English',SKY,[[1.6,[1180,620]],[3.4,[1000,470]],[5.5,[988,480]]]);
+ cam(s,[[0,1.04,[640,360]],[5.5,1,[640,360]]]);}
+
+/* ================= 2 · /demo (9s) ================= */
+{const s=scene(9);const c=tg(s);
+ head(s,190,`${W('Send a statement.')}<br>${W('_Or _try _the _demo.')}`,'PDF in Kazakh, Russian or English. The parser reads every row and checks the totals against the statement header.');
+ c.type('/demo',1.4,2.6);
+ c.out('/demo',2.6);
+ c.inn(esc('⏳ Разбираю выписку и категоризирую магазины…'),3.2,{until:5.2});
+ c.inn(T.loaded,5.5);
+ cursor(s,'You',PEACH,[[.8,[880,720]],[1.3,c.itx,1],[3.4,[1000,650]]],{hideAt:3.6});
+ cam(s,[[0,1,[640,360]],[9,1.03,[900,420]]]);}
+
+/* ================= 3 · privacy (8s) ================= */
+{const s=scene(8);
+ const h=add(s,`<div class="abs serif h2" style="left:0;right:0;top:96px;text-align:center">${W('Names stay _on _your _computer')}</div>`);words(s,h,.3);
+ const cd=add(s,`<div class="card" style="left:190px;top:230px;width:900px;height:166px;padding:26px 34px"><div class="cap" id="lab">You ask</div><div style="font-size:31px;margin-top:16px;line-height:1.3" id="q"></div></div>`);up(s,cd,.8,{dy:20});
+ const q=cd.querySelector('#q'),lab=cd.querySelector('#lab');
+ s.fns.push(t=>{if(t<2.9){q.innerHTML=`Сколько я перевёл <span class="${t>2.2?'hl':''}">Айгерим</span> в ноябре?`;lab.textContent='You ask'}
+   else{q.innerHTML=`Сколько я перевёл <span class="tok">Person_3</span> в ноябре?`;lab.textContent='What the model sees'}q.style.opacity=t>2.7&&t<3.05?.25:1});
+ [['Даны','Person_5'],['Дананың','Person_5'],['Dana','Person_5']].forEach(([a,b],i)=>up(s,add(s,`<div class="abs pill" style="left:${250+i*275}px;top:444px">${a} <span style="color:#9a958a">→</span> <span class="tok">${b}</span></div>`),3.9+i*.4,{dy:12}));
+ up(s,add(s,`<div class="abs sub" style="left:0;right:0;top:530px;text-align:center">Russian cases, Kazakh endings and Latin spelling are caught · real names never leave the computer</div>`),5.4);
+ cam(s,[[0,1.03,[640,320]],[8,1,[640,340]]]);}
+
+/* ================= 4 · keyboard button → agent (11s) ================= */
+{const s=scene(11);const c=tg(s);
+ const hc=head(s,150,`${W('Tap a button.')}<br>${W('_Get _a _real _answer.')}`,'The agent picks its own tools. Every number comes from the database — the model never does the math.');
+ const tl=add(s,`<div class="tools"><span class="pill">find_recurring</span><span class="pill">sql_query</span><span class="pill">exchange_rate</span><span class="pill">forecast_month</span><span class="pill">tag_transactions</span><span class="pill">set_category</span></div>`,hc);up(s,tl,2.2);
+ const tp=tl.children;s.fns.push(t=>{tp[0].classList.toggle('dark',t>=3.9&&t<5.4);tp[1].classList.toggle('dark',t>=5.0&&t<6.6)});
+ c.inn(T.loaded,-1);
+ cursor(s,'You',PEACH,[[1.0,[1180,720]],[2.4,c.kb.subscriptions,1],[3.6,[1100,640]]],{hideAt:3.8});
+ press(s,c.kb.subscriptions,2.4);
+ c.out(T.buttons.subscriptions,2.7);
+ c.inn(esc(T.thinking),3.2,{until:6.9});
+ c.inn(`<b>📱 Регулярные платежи за подписки и связь</b>\n\n• Beeline — 3 990 ₸\n• Meganet — 5 990 ₸\n• Spotify — 2 690 ₸\n• Yandex Plus — 1 490 ₸\n• Netflix — 4 290 ₸\n• OPENAI *CHATGPT SUBSCR — 9 093 ₸\n\nВсего на связь и подписки уходит 27 543 ₸ ежемесячно.`+how(T.how_subs),7.2);
+ cam(s,[[0,1,[640,360]],[1.6,1,[905,600]],[2.4,1.35,[905,600]],[3.3,1.35,[905,600]],[4.4,1,[640,360]],[11,1.02,[900,360]]]);}
+
+/* ================= 5 · Kazakh (8.5s) ================= */
+{const s=scene(8.5);const c=tg(s);
+ head(s,190,`${W('Ask in _any')}<br>${W('_of _three _languages')}`,'The answer comes back in the language of the question. Exchange rates come live from the National Bank.');
+ const qk='Netflix жазылымы 2026 жылғы 30 қарашадағы Ұлттық банк бағамы бойынша айына неше АҚШ доллары?';
+ c.inn(`<b>📱 Регулярные платежи за подписки и связь</b>\n…\nВсего на связь и подписки уходит 27 543 ₸ ежемесячно.`,-1);
+ c.type(qk,.8,2.6);c.out(qk,2.6);
+ c.inn(esc(T.thinking),3.1,{until:5.4});
+ c.inn(`<b>💳 Netflix: 9.36 $</b>\n\n• Айына төленетін сома — 4 290 ₸\n• 30.11.2026 ж. USD бағамы — 458.13 ₸\n\nNetflix жазылымы 2026 жылғы 30 қарашадағы бағам бойынша 9.36 АҚШ долларын құрайды.`+how(T.how_kk),5.7);
+ cam(s,[[0,1,[640,360]],[8.5,1.03,[900,400]]]);}
+
+/* ================= 6 · voice (9s) ================= */
+{const s=scene(9);const c=tg(s);
+ head(s,190,`${W('Or just')}<br>${W('_say _it.')}`,'Voice questions are transcribed on the bot’s own computer by Whisper; the audio is deleted right away.');
+ c.inn(`<b>💳 Netflix: 9.36 $</b>\n…`,-1);
+ const bars=[8,14,20,12,24,18,10,22,16,9,19,25,13,8,17,21,11,15,23,10,14,7].map(h=>`<i style="height:${h}px"></i>`).join('');
+ c.out(`<div class="voice"><div class="pl">▶</div><div class="wave">${bars}</div><small style="color:#5aa45a">0:04</small></div>`,2.6);
+ press(s,c.mic,1.0,1.5);
+ c.inn(esc(T.listening),3.0,{until:4.4});
+ c.inn(esc(T.thinking),4.5,{until:6.3});
+ c.inn(`<b>💸 Переводы Айгерим Б.: всего отправлено 7 500 ₸</b>\n\n• Всего переведено ей — 7 500 ₸\n• Возвратов от неё — 0 ₸\n\nВы перевели Айгерим Б. общую сумму 7 500 ₸ тремя платежами, а поступлений от неё в выписке нет.`+how(T.how_voice),6.6);
+ cursor(s,'You',PEACH,[[.4,[1240,720]],[1.0,c.mic,1],[2.5,c.mic],[3.0,[1150,700]]],{hideAt:3.2});
+ cam(s,[[0,1,[640,360]],[.6,1.45,[1160,520]],[2.4,1.45,[1160,520]],[3.4,1,[640,360]],[9,1.02,[900,380]]]);}
+
+/* ================= 7 · tag confirmation (11.5s) ================= */
+{const s=scene(11.5);const c=tg(s);
+ head(s,190,`${W('Nothing changes')}<br>${W('_without _you')}`,'Before tagging, the agent pauses the graph and waits for your tap. Then it continues from the same step.');
+ const req='Поставь метку «ДР Даны» на переводы Айгерим и Ерлану 10 ноября и на покупки в Flowers.kz и Rakhat Fashion Gift';
+ c.type(req,.6,2.0);c.out(esc(req),2.0);
+ const tbl='12.11     -13 500 ₸  Rakhat Fashion Gift\n11.11      -2 500 ₸  Flowers.kz\n10.11      -2 000 ₸  Ерлан К.\n10.11      -2 000 ₸  Айгерим Б.';
+ const cf=c.inn(`🏷 Поставить метку <b>«ДР Дана С.»</b> на 4 операц.?\n<pre>${tbl}</pre>Итого: <b>-20 000 ₸</b>`,3.6,{dots:2.5,ikb:[['Да','Нет']]});
+ const st=add(s,`<div style="margin-top:6px;font-weight:600">${T.confirmed}</div>`,cf.firstElementChild);up(s,st,6.1,{dy:4});
+ s.fns.push(t=>{const b=cf.ikb[0];b.classList.toggle('p',t>=5.5&&t<6.0);cf.querySelector('.ikb').style.display=t>=6.0?'none':''});
+ c.inn(esc(T.continuing),6.5,{until:8.0});
+ c.inn(`<b>🎁 На день рождения ушло 20 000 ₸</b>\n\n• Ерлан К. (10 ноября) — 2 000 ₸\n• Айгерим Б. (10 ноября) — 2 000 ₸\n• Flowers.kz — 2 500 ₸\n• Rakhat Fashion Gift — 13 500 ₸\n\nМетка «ДР Дана С.» добавлена на все 4 операции.`+how(T.how_tag),8.3);
+ cursor(s,'You',PEACH,[[3.9,[1230,700]],[5.0,cf.ikb[0]],[5.5,cf.ikb[0],1],[6.4,[1150,690]]],{hideAt:6.6});
+ cam(s,[[0,1,[640,360]],[4.6,1,[640,360]],[5.3,1.7,cf.ikb[0]],[6.1,1.7,cf.ikb[0]],[6.9,1,[640,360]],[11.5,1.02,[900,380]]]);}
+
+/* ================= 8 · /tags (10s) ================= */
+{const s=scene(10);const c=tg(s);
+ head(s,190,`${W('Every tag and category,')}<br>${W('_one _tap _away')}`,'No model here: the list and the pages come straight from your own database, with real names.');
+ c.inn(`<b>🎁 На день рождения ушло 20 000 ₸</b>\n…`,-1);
+ press(s,c.kb.tags,1.4);c.out(T.buttons.tags,1.7);
+ const cb=T.cat_btns;
+ const g=c.inn(T.groups,2.4,{ikb:[[T.tag_btns[0]],[cb[0],cb[1]],[cb[2],cb[3]],[cb[4],cb[5]]],until:5.6});
+ const pg=c.inn(T.page,5.7,{ikb:[['⬅️ К списку']]});
+ press(s,g.ikb[0],5.0);
+ cursor(s,'You',PEACH,[[.6,[1200,720]],[1.4,c.kb.tags,1],[3.3,[1080,560]],[4.6,g.ikb[0]],[5.0,g.ikb[0],1],[6.2,[1150,700]]],{hideAt:6.4});
+ cam(s,[[0,1,[640,360]],[10,1.03,[900,380]]]);}
+
+/* ================= 9 · forecast (9.5s) ================= */
+{const s=scene(9.5);const c=tg(s);
+ head(s,190,`${W('Will the money')}<br>${W('_last _the _month?')}`,'The month-end balance is computed in code from your history. If income is not visible, the agent asks you.');
+ c.inn(T.page,-1);
+ press(s,c.kb.forecast,1.3);c.out(T.buttons.forecast,1.6);
+ c.inn(esc(T.thinking),2.1,{until:4.4});
+ c.inn(`<b>🔮 Декабрь: останется ~83 909 ₸</b>\n\n• Уже потрачено — 149 510 ₸\n• Ещё придёт — 162 000 ₸\n• Ещё спишут подписки и платежи — 47 383 ₸\n• Обычные траты до конца месяца — ~159 082 ₸\n\nМожно тратить до 14 294 ₸ в день.`+how(T.how_fc),4.7);
+ cursor(s,'You',PEACH,[[.5,[1100,720]],[1.3,c.kb.forecast,1],[2.4,[1000,690]]],{hideAt:2.6});
+ cam(s,[[0,1,[640,360]],[9.5,1.03,[900,400]]]);}
+
+/* ================= 10 · chart + CSV (10s) ================= */
+{const s=scene(10);const c=tg(s);
+ head(s,190,`${W('Charts and files,')}<br>${W('_no _model _needed')}`,'The chart and the two CSV files are built locally from your own data — ready for Excel or Google Sheets.');
+ press(s,c.kb.chart,1.2);c.out(T.buttons.chart,1.5);
+ const ph=add(s,`<div class="mw in"><div class="msg photo"><img src="assets/chart.png"><div class="msg">${T.chart_caption}</div></div></div>`,c.body);up(s,ph,2.3,{flow:true,dy:12});
+ press(s,c.kb.export,5.0);c.out(T.buttons.export,5.3);
+ T.files.forEach((f,i)=>c.inn(`<div class="doc"><div class="fi">CSV</div><div>${f}<small>${i?'все операции':'итог по категориям и месяцам'}</small></div></div>`,6.0+i*.5));
+ cursor(s,'You',PEACH,[[.5,[1180,720]],[1.2,c.kb.chart,1],[3.6,[1150,690]],[5.0,c.kb.export,1],[6.2,[1150,700]]],{hideAt:6.4});
+ cam(s,[[0,1,[640,360]],[10,1.03,[900,380]]]);}
+
+/* ================= 11 · Mini App (9.5s) ================= */
+{const s=scene(9.5);const c=tg(s);
+ head(s,190,`${W('Your spending,')}<br>${W('_inside _Telegram')}`,'A dashboard opened from the chat. Every request is signed by Telegram, and each person reads only their own file.');
+ c.inn(`📈 <b>Траты за декабрь 2026 (по 14-е): 149 510 ₸</b>`,-1);
+ press(s,c.mbtn,1.3);
+ const sh=add(s,`<div class="sheet"><div class="shh"><span>✕ &nbsp;Kaspi Analyst</span><span style="color:#8b93a0;font-weight:400">мини-приложение</span></div>
+   <div><span class="mchip">сен</span><span class="mchip">окт</span><span class="mchip">ноя</span><span class="mchip on">дек</span><span class="mchip">Весь период</span></div>
+   <div style="padding:14px 4px 4px"><div style="font-size:13.5px;color:#707579">Потрачено в декабре (по 14-е)</div><div style="font-size:34px;font-weight:720;letter-spacing:-.5px">149 510 ₸</div><div style="font-size:13.5px;color:#707579">Поступления 203 500 ₸</div></div>
+   <div class="dc"><div style="font-size:14.5px;font-weight:600;margin-bottom:6px">По категориям</div>${[['Продукты','42 300',100],['Покупки','33 940',80],['Транспорт','28 530',67],['Кафе и рестораны','14 580',34],['Снятие наличных','10 000',24],['Связь','9 980',24]].map(([n,v,w])=>`<div class="bar"><span>${n}</span><span>${v} ₸</span><span class="t"><span class="f" style="width:${w}%"></span></span></div>`).join('')}</div>
+   <div class="dc" style="display:flex;justify-content:space-between;font-size:14px"><span>🏷 ДР Дана С. · 4 операц.</span><b>20 000 ₸</b></div></div>`,c.root);
+ s.fns.push(t=>{const p=EIO(P(t,1.7,2.6));sh.style.transform=`translateY(${(1-p)*640}px)`});
+ cursor(s,'You',PEACH,[[.5,[700,720]],[1.3,c.mbtn,1],[2.6,[1000,520]],[4.5,[960,470]]],{hideAt:5});
+ cam(s,[[0,1,[640,360]],[1.2,1.25,[700,560]],[1.9,1.25,[700,560]],[2.8,1,[640,360]],[9.5,1.04,[905,330]]]);}
+
+/* ================= 12 · close (8s) ================= */
+{const s=scene(8);
+ const box=add(s,`<div class="abs serif" style="left:0;right:0;top:220px;text-align:center;font-size:50px;line-height:1.5"></div>`);
+ [['Understands the question.',.3],['Counts with real data.',1.4],['Answers in <i>your</i> language.',2.5]].forEach(([txt,t0])=>up(s,add(s,`<div>${txt}</div>`,box),t0,{dy:14,until:4.4}));
+ const lk=add(s,`<div class="abs" style="left:0;right:0;top:262px;display:flex;flex-direction:column;align-items:center;gap:18px"><div style="display:flex;align-items:center;gap:22px"><div class="mark">₸</div><div class="serif" style="font-size:62px">Kaspi Analyst</div></div><div class="sub">INF 376 · Agentic AI · a Telegram bot for your Kaspi Gold statement · kk · ru · en</div></div>`);up(s,lk,5.0,{dy:10,d:1});}
+
+/* ================= timeline ================= */
+let acc=0;scenes.forEach(s=>{s.start=acc;acc+=s.dur});
+window.TOTAL=acc;window.SCENES=scenes.map(s=>[s.start,s.dur]);
+window.render=function(T0){const TT=clamp(T0,0,acc-1e-3);
+  scenes.forEach(s=>{const tl=TT-s.start;const on=tl>=0&&tl<s.dur;s.el.style.visibility=on?'visible':'hidden';
+    if(on){s.el.style.opacity=Math.min(EO(P(tl,0,.45)),1-P(tl,s.dur-.4,s.dur));s.fns.forEach(f=>f(tl))}})};
+window.render(0);
+</script></body></html>
